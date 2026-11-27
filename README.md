@@ -12,7 +12,7 @@
 </p>
 GR-Assist is a citation-grounded Retrieval-Augmented Generation (RAG) research assistant built over 5,731 Maharashtra Home Department Government Resolutions (GRs) (43,819 indexed chunks).
 
-Designed to handle dense administrative jargon, domain abbreviations (e.g., *SR PI*, *ACP*, *DySP*, *Raushu*), and exact GR identifiers, the system combines **Hybrid Retrieval (BM25 + Dense Vector Search)**, **Reciprocal Rank Fusion (RRF)**, **Cross-Encoder Reranking**, a **LangGraph conditional Multi-Query fallback**, and **RAGAS evaluation**—served through an interactive FastAPI web interface with optional live news enrichment via **Tavily**.
+Designed to handle dense administrative jargon, domain abbreviations (e.g., *SR PI*, *ACP*, *DySP*, *Raushu*), and exact GR identifiers, the system combines **Hybrid Retrieval (BM25 + Dense Vector Search)**, **Reciprocal Rank Fusion (RRF)**, **Cross-Encoder Reranking**, a **LangGraph conditional Multi-Query fallback**, and **RAGAS evaluation**—served through an interactive FastAPI web interface.
 
 
 
@@ -48,7 +48,6 @@ flowchart TD
 | **Reranker** | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Pairwise semantic relevance scoring and logit-to-confidence calibration |
 | **Primary Generator** | `openai/gpt-oss-120b` (Groq API) | Low-latency, grounded answer synthesis with strict inline `[Source N]` citations |
 | **Query Rewriter** | `openai/gpt-oss-20b` (Groq API) | Domain-aware abbreviation expansion (`SR PI`, `ACP`, `DCP`, `Raushu`) for fallback queries |
-| **Live News Add-on** | `tavily-python` (`topic="news"`) | Optional UI-toggled recent news lookup, strictly isolated from official GR citations |
 | **Backend & UI** | `FastAPI` + `Uvicorn` + Vanilla JS | REST API (`/api/query`, `/api/stats`) and interactive research dashboard |
 
 ---
@@ -68,7 +67,6 @@ The retrieval and generation pipeline was benchmarked across progressive archite
 * **Pre-Rerank Document Diversity Cap:** During Multi-Query fallback, candidate chunks are capped at **2 chunks per GR** within a **20-chunk reranking pool**, preventing long policy circulars from starving shorter posting/transfer orders before Cross-Encoder scoring.
 * **Expanded-Query Reranking & Keep-Best Guardrail:** Reranks fallback candidates against the abbreviation-expanded query rather than raw shorthand, and adopts fallback results **only** if the top Cross-Encoder score strictly beats primary retrieval.
 * **Neighbor-Chunk Stitching (`+2`):** Automatically merges adjacent chunks from the same GR document to preserve multi-paragraph tables, officer lists, and financial approvals.
-* **Decoupled Live News (`Tavily`):** Controlled via an explicit **Include Recent News** UI toggle; renders external news in a separate card without contaminating the official GR context window.
 
 ---
 
@@ -81,7 +79,6 @@ GR-Assist-Maharashtra-Government/
 │   ├── ingest.py             # GR text parsing, metadata extraction (GR No., date, year) & indexing
 │   ├── query.py              # HybridRetriever (BM25 + Chroma RRF + Cross-Encoder) & RAGPipeline
 │   ├── graph.py              # LangGraph StateGraph orchestrator, conditional routing & citation parser
-│   ├── news.py               # Decoupled Tavily live news integration (time_range="month")
 │   ├── api.py                # FastAPI endpoints (/api/query, /api/stats) & static file serving
 │   ├── evaluate.py           # Retrieval ablation benchmarks (Baseline vs. Rerank vs. Multi-Query)
 │   ├── evaluate_ragas.py     # RAGAS Faithfulness & Answer Relevancy evaluation suite
@@ -117,7 +114,6 @@ pip install -r requirements.txt
 Copy `.env.example` to `.env` and add your API keys:
 ```env
 GROQ_API_KEY=gsk_your_groq_api_key_here
-TAVILY_API_KEY=tvly-your_tavily_api_key_here
 ```
 
 ### 3. Ingest GR Corpus (First-Time Index Build)
@@ -162,4 +158,3 @@ Runs the compiled LangGraph workflow and returns a grounded answer, cited GR met
 * `answer`: Markdown-formatted, citation-grounded response (`[Source 1]`, `[Source 2]`).
 * `sources`: Ranked GR documents with `gr_number`, `date`, `file_name`, `chunks`, and calibrated `confidence_pct`.
 * `metrics`: `confidence_label`, `retrieval_ms`, `generation_ms`, `citations_used`, `pipeline_mode`, `fallback_triggered`, and `graph_trace`.
-* `news`: Recent news articles via Tavily when `include_news` is `true` (empty list otherwise).
