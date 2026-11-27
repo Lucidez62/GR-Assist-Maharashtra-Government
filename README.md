@@ -18,30 +18,21 @@ The pipeline is orchestrated as a deterministic, observable `StateGraph` (`src/g
 
 ```mermaid
 flowchart TD
-    START([User Query via FastAPI / Web UI]) --> RET
+    START([User Query])
 
-    RET["<b>Node 1: retrieve</b><br/>BM25 Lexical + BGE-small Dense Search<br/>Reciprocal Rank Fusion (RRF) + Exact GR Boost<br/>MS-Marco Cross-Encoder + Neighbor Stitch (+2)"]
-    RET --> GATE{"<b>Conditional Edge: _route_after_retrieve</b><br/>Empty results OR Conf &lt; 45%<br/>OR (BM25 &lt; 2.0 &amp; Conf &lt; 65%)?"}
+    START --> RET["Retrieve<br/>Hybrid Search (BM25 + Dense)"]
 
-    GATE -- "Yes (Low Confidence / Weak Keywords)" --> FB["<b>Node 2: multi_query_fallback</b><br/>Abbreviation &amp; Synonym Expansion (gpt-oss-20b)<br/>Pooled Hybrid RRF (Max 2 chunks/doc, Pool=20)<br/>Rerank on Expanded Query + Keep-Best Guardrail"]
-    GATE -- "No (High Confidence Fast Path)" --> GEN
+    RET --> DEC{"High Confidence?"}
 
-    FB --> GEN["<b>Node 3: generate</b><br/>Citation-Grounded Synthesis<br/>(openai/gpt-oss-120b via Groq)"]
-    GEN --> CITE["<b>Node 4: cite</b><br/>Multi-Format Citation Counter<br/>Sigmoid Confidence Calibration &amp; Telemetry"]
-    CITE --> ENDNODE([JSON Response + Graph Trace + Optional Tavily News])
+    DEC -- Yes --> GEN["Generate Answer"]
 
-    classDef io fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a;
-    classDef node fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a;
-    classDef decision fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px,color:#713f12;
-    classDef fallback fill:#fff7ed,stroke:#ea580c,stroke-width:1.5px,color:#7c2d12;
+    DEC -- No --> FB["Multi-Query Fallback"]
+    FB --> GEN
 
-    class START,ENDNODE io;
-    class RET,GEN,CITE node;
-    class GATE decision;
-    class FB fallback;
+    GEN --> CITE["Citations & Confidence"]
+
+    CITE --> END([JSON Response])
 ```
-
----
 
 ## Model & Component Stack
 
