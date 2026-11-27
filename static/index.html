@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharashtra GR Legislative Research Assistant</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-hover: #1e40af;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    header h1 { font-size: 1.25rem; font-weight: 600; }
+    .stats-badge {
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+    .search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .input-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    input[type="text"] {
+      flex: 1;
+      min-width: 260px;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    select {
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .chips {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+    }
+    .chip {
+      font-size: 0.82rem;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip:hover { background: #e2e8f0; }
+    .result-card {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: none;
+    }
+    .answer-body h2, .answer-body h3 { margin: 1rem 0 0.5rem; font-size: 1.05rem; }
+    .answer-body p { margin-bottom: 0.75rem; }
+    .answer-body ul, .answer-body ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+    .answer-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .answer-body th, .answer-body td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    .answer-body th { background: #f1f5f9; font-weight: 600; }
+    .sources-title {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .source-list { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+    .source-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .source-meta { color: var(--muted); font-size: 0.82rem; }
+    .loader {
+      display: none;
+      margin-top: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .metrics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .metric-pill span { color: var(--muted); margin-right: 0.3rem; }
+    .conf-high { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .conf-medium { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .conf-low { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .fallback-box {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.65rem 0.9rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #1e40af;
+    }
+    .fallback-box ul { margin: 0.35rem 0 0 1.25rem; }
+    .news-card {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    .news-card h3 { margin: 0 0 0.65rem 0; font-size: 1rem; color: #0f172a; }
+    .news-item { padding: 0.55rem 0; border-top: 1px solid #e2e8f0; }
+    .news-item:first-of-type { border-top: none; }
+    .news-item a { font-weight: 600; color: #1d4ed8; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    .news-meta { font-size: 0.78rem; color: #64748b; margin-top: 0.15rem; }
+    .news-snippet { font-size: 0.85rem; color: #334155; margin-top: 0.25rem; }
+    .news-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; color: #334155; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Maharashtra Home Dept. GR Research Assistant</h1>
+    <div class="stats-badge" id="statsBadge">Loading index...</div>
+  </header>
+
+  <main>
+    <div class="search-card">
+      <div class="input-row">
+        <input id="queryInput" type="text" placeholder="Ask about GRs, promotions, transfers, financial sanctions, or exact GR numbers..." />
+        <select id="yearSelect">
+          <option value="">All Years</option>
+        </select>
+        <select id="topKSelect">
+          <option value="5" selected>Top 5</option>
+          <option value="8">Top 8</option>
+          <option value="10">Top 10</option>
+        </select>
+        <button id="askBtn">Search</button>
+      <label class="news-toggle"><input type="checkbox" id="includeNewsToggle" /> Include Recent News</label>
+      </div>
+      <div class="chips">
+        <span class="chip" data-q="What is the date of the latest GR?">Latest GR</span>
+        <span class="chip" data-q="How many GRs are in the database?">GR Count by Year</span>
+        <span class="chip" data-q="What postings were given to Second Inspectors promoted to Inspector in the State Excise Department in May 2018?">May 2018 Excise Postings</span>
+        <span class="chip" data-q="What rules or orders govern periodical transfers, postings, or deputations of Police officers?">Police Transfer Rules</span>
+      </div>
+    </div>
+
+    <div class="loader" id="loader">Searching 5,700+ GRs with Hybrid BM25 + Vector RRF & synthesizing answer...</div>
+
+    <div class="result-card" id="resultCard">
+      <div class="metrics-bar" id="metricsBar"></div>
+      <div class="fallback-box" id="fallbackBox"></div>
+      <div class="news-card" id="newsCard"></div>
+      <div class="answer-body" id="answerBody"></div>
+      <div id="sourcesContainer"></div>
+    </div>
+  </main>
+
+  <script>
+    const queryInput = document.getElementById("queryInput");
+    const yearSelect = document.getElementById("yearSelect");
+    const topKSelect = document.getElementById("topKSelect");
+    const askBtn = document.getElementById("askBtn");
+    const loader = document.getElementById("loader");
+    const resultCard = document.getElementById("resultCard");
+    const metricsBar = document.getElementById("metricsBar");
+    const fallbackBox = document.getElementById("fallbackBox");
+    const answerBody = document.getElementById("answerBody");
+    const sourcesContainer = document.getElementById("sourcesContainer");
+    const statsBadge = document.getElementById("statsBadge");
+
+    async function loadStats() {
+      try {
+        const res = await fetch("/api/stats");
+        const data = await res.json();
+        statsBadge.textContent = `${data.total_grs.toLocaleString()} GRs • ${data.total_chunks.toLocaleString()} Chunks • ${data.model}`;
+        data.years.forEach(y => {
+          const opt = document.createElement("option");
+          opt.value = y;
+          opt.textContent = y;
+          yearSelect.appendChild(opt);
+        });
+      } catch {
+        statsBadge.textContent = "Index Ready";
+      }
+    }
+
+    async function runQuery() {
+      const query = queryInput.value.trim();
+      if (!query) return;
+
+      askBtn.disabled = true;
+      loader.style.display = "block";
+      resultCard.style.display = "none";
+
+      try {
+        const payload = {
+          query,
+          include_news: document.getElementById("includeNewsToggle")?.checked || false,
+          top_k: parseInt(topKSelect.value, 10),
+          year: yearSelect.value ? parseInt(yearSelect.value, 10) : null,
+        };
+        const res = await fetch("/api/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Request failed");
+
+        const m = data.metrics || {};
+        const confClass = m.confidence_label === "High" ? "conf-high" : (m.confidence_label === "Medium" ? "conf-medium" : "conf-low");
+        metricsBar.innerHTML = `
+          <div class="metric-pill ${confClass}"><span>Confidence:</span><strong>${m.confidence_pct ?? 0}% (${m.confidence_label ?? "N/A"})</strong></div>
+          <div class="metric-pill"><span>Retrieval:</span><strong>${m.retrieval_ms ?? 0} ms</strong></div>
+          <div class="metric-pill"><span>Generation:</span><strong>${((m.generation_ms ?? 0) / 1000).toFixed(2)} s</strong></div>
+          <div class="metric-pill"><span>Total:</span><strong>${((m.total_ms ?? 0) / 1000).toFixed(2)} s</strong></div>
+          <div class="metric-pill"><span>Citations:</span><strong>${m.citations_used ?? 0} / ${m.sources_retrieved ?? 0}</strong></div>
+          <div class="metric-pill"><span>Mode:</span><strong>${m.pipeline_mode ?? "Hybrid"}</strong></div>
+        `;
+        if (m.fallback_triggered && m.expanded_queries && m.expanded_queries.length > 0) {
+          const status = m.fallback_adopted ? "Adopted improved results" : "Checked (kept primary results)";
+          const qItems = m.expanded_queries.map(q => `<li>${q}</li>`).join("");
+          fallbackBox.innerHTML = `<strong>Multi-Query Fallback Triggered</strong> (${status}):<ul>${qItems}</ul>`;
+          fallbackBox.style.display = "block";
+        } else {
+          fallbackBox.style.display = "none";
+          fallbackBox.innerHTML = "";
+        }
+        
+        const newsCard = document.getElementById("newsCard");
+        if (newsCard) {
+          if (data.news && data.news.length > 0) {
+            const itemsHtml = data.news.map(n => n.error
+              ? `<div class="news-item" style="color:#b91c1c;">${n.error}</div>`
+              : `<div class="news-item">
+                   <a href="${n.url}" target="_blank" rel="noopener noreferrer">${n.title}</a>
+                   <div class="news-meta">${n.published_date || "Recent"}</div>
+                   <div class="news-snippet">${n.snippet || ""}</div>
+                 </div>`
+            ).join("");
+            newsCard.innerHTML = `<h3>Related News (via Tavily)</h3>${itemsHtml}`;
+            newsCard.style.display = "block";
+          } else {
+            newsCard.style.display = "none";
+            newsCard.innerHTML = "";
+          }
+        }
+        answerBody.innerHTML = marked.parse(data.answer);
+
+        if (data.sources && data.sources.length > 0) {
+          const items = data.sources.map((s, idx) => `
+            <div class="source-item">
+              <div><strong>[${idx + 1}] ${s.gr_number}</strong> (${s.gr_date})</div>
+              <div class="source-meta">${s.file_name} • Chunks: ${s.chunks} • Match: ${s.confidence_pct !== undefined ? s.confidence_pct + "%" : s.score}</div>
+            </div>
+          `).join("");
+          sourcesContainer.innerHTML = `<div class="sources-title">Cited Sources</div><div class="source-list">${items}</div>`;
+        } else {
+          sourcesContainer.innerHTML = "";
+        }
+
+        resultCard.style.display = "block";
+      } catch (err) {
+        answerBody.innerHTML = `<p style="color:#b91c1c;"><strong>Error:</strong> ${err.message}</p>`;
+        sourcesContainer.innerHTML = "";
+        resultCard.style.display = "block";
+      } finally {
+        askBtn.disabled = false;
+        loader.style.display = "none";
+      }
+    }
+
+    askBtn.addEventListener("click", runQuery);
+    queryInput.addEventListener("keydown", e => { if (e.key === "Enter") runQuery(); });
+    document.querySelectorAll(".chip").forEach(c => {
+      c.addEventListener("click", () => {
+        queryInput.value = c.dataset.q;
+        runQuery();
+      });
+    });
+
+    loadStats();
+  </script>
+</body>
+</html>

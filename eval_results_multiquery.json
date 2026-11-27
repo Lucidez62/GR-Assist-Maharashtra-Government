@@ -1,0 +1,208 @@
+{
+  "summary": {
+    "top_k": 5,
+    "num_queries": 8,
+    "hit_rate_at_k": 0.875,
+    "mean_recall_at_k": 0.875,
+    "mrr": 0.6562,
+    "avg_retrieval_ms": 1395.9,
+    "avg_generation_ms": 2064.5,
+    "avg_faithfulness": 0.9875,
+    "avg_answer_relevancy": 0.9875
+  },
+  "details": [
+    {
+      "id": "q1_exact_gr_code",
+      "category": "exact_gr_code",
+      "query": "What orders were issued under GR EST-1215/PR No.121/RAUSHU-1 regarding State Excise promotions?",
+      "expected_doc_ids": [
+        "201805301826367429"
+      ],
+      "retrieved_doc_ids": [
+        "201811031438097629",
+        "201805301826367429",
+        "201908261249204029",
+        "201805301822554629"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "retrieval_ms": 1946.7,
+      "generation_ms": 2317.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "The answer accurately lists the two Government Orders (30\u202fMay\u202f2018 and 3\u202fNov\u202f2018) under GR\u202fEST\u20111215/PR\u202fNo.121/RAUSHU\u20111, with details that are directly supported by the provided context, and it directly addresses the question.",
+      "fallback_triggered": false,
+      "fallback_adopted": false
+    },
+    {
+      "id": "q2_table_stitching",
+      "category": "table_lookup",
+      "query": "What postings were given to Second Inspectors promoted to Inspector in the State Excise Department in May 2018?",
+      "expected_doc_ids": [
+        "201805301826367429",
+        "201805301401263329",
+        "201805301818263429"
+      ],
+      "retrieved_doc_ids": [
+        "201805301401263329",
+        "201805301826367429",
+        "201805301818263429",
+        "201805041513229429",
+        "201811031438097629"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieval_ms": 1323.2,
+      "generation_ms": 3360.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "All listed names, GR numbers, dates, and postings are directly supported by the provided government orders; the answer fully addresses the question.",
+      "fallback_triggered": false,
+      "fallback_adopted": false
+    },
+    {
+      "id": "q3_police_transfer_rules",
+      "category": "policy_rules",
+      "query": "What rules or orders govern periodical transfers, postings, or deputations of Police officers?",
+      "expected_doc_ids": [
+        "201808061732572729",
+        "201804021405029329",
+        "201808031534050129"
+      ],
+      "retrieved_doc_ids": [
+        "202305241941186129",
+        "202008101141303529",
+        "202009031641003729",
+        "202009172234441529",
+        "202606261342314429"
+      ],
+      "hit_at_k": 0.0,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "retrieval_ms": 1214.8,
+      "generation_ms": 1849.2,
+      "faithfulness": 0.9,
+      "answer_relevancy": 0.9,
+      "judge_reason": "Answer accurately cites Section\u202f22N(2) of the Maharashtra Police Act and Rule\u202f23 of the Maharashtra Civil Services (Conduct) Rules, which are explicitly mentioned in the context. It does not introduce unsupported facts and directly addresses the question.",
+      "fallback_triggered": false,
+      "fallback_adopted": false
+    },
+    {
+      "id": "q4_financial_sanction",
+      "category": "financial_approval",
+      "query": "What administrative approval and estimated cost were granted for constructing 27 police service residences at Mukutban in Yavatmal?",
+      "expected_doc_ids": [
+        "201807101524167029"
+      ],
+      "retrieved_doc_ids": [
+        "201807101524167029",
+        "201805091859573529",
+        "201902151701226629"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieval_ms": 1261.6,
+      "generation_ms": 1600.4,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "Answer is fully supported by the context and directly addresses the question.",
+      "fallback_triggered": false,
+      "fallback_adopted": false
+    },
+    {
+      "id": "q5_building_repair",
+      "category": "financial_approval",
+      "query": "What administrative sanction was granted under GR POPRAMA-0117/P.No.80/POL-7 for police building repairs?",
+      "expected_doc_ids": [
+        "201801311245289629"
+      ],
+      "retrieved_doc_ids": [
+        "201801311245289629",
+        "201902081728358429"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieval_ms": 1598.5,
+      "generation_ms": 1520.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "Fully supported by context and directly answers the question.",
+      "fallback_triggered": false,
+      "fallback_adopted": false
+    },
+    {
+      "id": "q6_jail_construction",
+      "category": "financial_approval",
+      "query": "Under what rules was administrative approval granted in GR JLM-0118/Pr No.5/Jail-2 for large-scale construction?",
+      "expected_doc_ids": [
+        "201801171229117529"
+      ],
+      "retrieved_doc_ids": [
+        "201806051158278529",
+        "201801171229117529"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "retrieval_ms": 1268.1,
+      "generation_ms": 1475.1,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "Answer cites only facts present in the context and directly addresses the question.",
+      "fallback_triggered": false,
+      "fallback_adopted": false
+    },
+    {
+      "id": "q7_2026_promotion_order",
+      "category": "recent_2026",
+      "query": "What promotion order was issued under GR RAPOSSE-1126/P.No.22/POL-1A in September 2026?",
+      "expected_doc_ids": [
+        "202609301708473629"
+      ],
+      "retrieved_doc_ids": [
+        "202609301708473629",
+        "202609041442527229",
+        "202606301906287329"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieval_ms": 1368.3,
+      "generation_ms": 2190.9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "All facts are directly supported by the context and the answer fully addresses the question.",
+      "fallback_triggered": false,
+      "fallback_adopted": false
+    },
+    {
+      "id": "q8_adg_special_ops",
+      "category": "cadre_posting",
+      "query": "What temporary post was assigned to the Additional Director General of Police (Special Operations) in January 2018?",
+      "expected_doc_ids": [
+        "201801021141347329"
+      ],
+      "retrieved_doc_ids": [
+        "201809281125404929",
+        "201803201253373429",
+        "201801241722102129",
+        "201801021141347329",
+        "201810231636354629"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 0.25,
+      "retrieval_ms": 1186.2,
+      "generation_ms": 2202.5,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "Answer directly matches the information in the context and contains no hallucinated details.",
+      "fallback_triggered": false,
+      "fallback_adopted": false
+    }
+  ]
+}

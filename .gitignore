@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local vector store & raw corpus (too large for Git)
+chroma_db/
+mahGRs-main/
+data/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

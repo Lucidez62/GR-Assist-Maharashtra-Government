@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "top_k": 5,
+    "num_queries": 8,
+    "hit_rate_at_k": 0.875,
+    "mean_recall_at_k": 0.875,
+    "mrr": 0.6562,
+    "avg_retrieval_ms": 1398.4,
+    "avg_generation_ms": 6465.5,
+    "avg_faithfulness": 0.9062,
+    "avg_answer_relevancy": 0.975
+  },
+  "details": [
+    {
+      "id": "q1_exact_gr_code",
+      "category": "exact_gr_code",
+      "query": "What orders were issued under GR EST-1215/PR No.121/RAUSHU-1 regarding State Excise promotions?",
+      "expected_doc_ids": [
+        "201805301826367429"
+      ],
+      "retrieved_doc_ids": [
+        "201811031438097629",
+        "201805301826367429",
+        "201908261249204029",
+        "201805301822554629"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "retrieval_ms": 1784.5,
+      "generation_ms": 2300.4,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "The assistant accurately lists the two GR\u202fEST\u20111215/PR\u202fNo.\u202f121/RAUSHU\u20111 orders (30\u202fMay\u202f2018 and 3\u202fNov\u202f2018) with correct dates, content, and context references, fully matching the provided documents. The answer directly addresses the question by identifying the orders and their purpose."
+    },
+    {
+      "id": "q2_table_stitching",
+      "category": "table_lookup",
+      "query": "What postings were given to Second Inspectors promoted to Inspector in the State Excise Department in May 2018?",
+      "expected_doc_ids": [
+        "201805301826367429",
+        "201805301401263329",
+        "201805301818263429"
+      ],
+      "retrieved_doc_ids": [
+        "201805301401263329",
+        "201805301826367429",
+        "201805301818263429",
+        "201805041513229429",
+        "201811031438097629"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieval_ms": 1556.6,
+      "generation_ms": 3222.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "All listed postings are directly supported by the provided government order excerpts, and the answer fully addresses the question."
+    },
+    {
+      "id": "q3_police_transfer_rules",
+      "category": "policy_rules",
+      "query": "What rules or orders govern periodical transfers, postings, or deputations of Police officers?",
+      "expected_doc_ids": [
+        "201808061732572729",
+        "201804021405029329",
+        "201808031534050129"
+      ],
+      "retrieved_doc_ids": [
+        "202305241941186129",
+        "202008101141303529",
+        "202009031641003729",
+        "202009172234441529",
+        "202606261342314429"
+      ],
+      "hit_at_k": 0.0,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "retrieval_ms": 1516.0,
+      "generation_ms": 4061.4,
+      "faithfulness": 0.3,
+      "answer_relevancy": 0.8,
+      "judge_reason": "The answer correctly identifies Section\u202f22N(2) of the Maharashtra Police Act and Rule\u202f23 of the Civil Services Conduct Rules, and references DGP orders, all of which are present in the context. However, it introduces specific GR numbers (e.g., Rapose\u20111723/No.111/Pol\u20111A, 1726/P.No.51(A)/POL\u20111A) that are not mentioned in the supplied excerpts, constituting hallucination. The answer does address the question directly, but the unsupported details reduce its faithfulness."
+    },
+    {
+      "id": "q4_financial_sanction",
+      "category": "financial_approval",
+      "query": "What administrative approval and estimated cost were granted for constructing 27 police service residences at Mukutban in Yavatmal?",
+      "expected_doc_ids": [
+        "201807101524167029"
+      ],
+      "retrieved_doc_ids": [
+        "201807101524167029",
+        "201805091859573529",
+        "201902151701226629"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieval_ms": 1639.9,
+      "generation_ms": 4927.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "The answer accurately cites the revised administrative approval (Government Memorandum No. Poprama-0916/ P.No. 638/ Pol-7 dated 10\u202fJuly\u202f2018) and the estimated cost of Rs\u202f4,78,51,000/-, all of which are directly supported by the provided context. The response fully addresses the question."
+    },
+    {
+      "id": "q5_building_repair",
+      "category": "financial_approval",
+      "query": "What administrative sanction was granted under GR POPRAMA-0117/P.No.80/POL-7 for police building repairs?",
+      "expected_doc_ids": [
+        "201801311245289629"
+      ],
+      "retrieved_doc_ids": [
+        "201801311245289629",
+        "201902081728358429"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieval_ms": 1576.5,
+      "generation_ms": 5355.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "The answer accurately reflects the administrative sanction described in the context and directly addresses the question."
+    },
+    {
+      "id": "q6_jail_construction",
+      "category": "financial_approval",
+      "query": "Under what rules was administrative approval granted in GR JLM-0118/Pr No.5/Jail-2 for large-scale construction?",
+      "expected_doc_ids": [
+        "201801171229117529"
+      ],
+      "retrieved_doc_ids": [
+        "201806051158278529",
+        "201801171229117529"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "retrieval_ms": 1119.9,
+      "generation_ms": 9831.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "The answer cites the exact rule (Financial\u202fPowers\u202fRules,\u202f1978 \u2013 Part\u202fI, Sub\u2011Division\u202fV, Roll\u202fNo.\u202f3, Rule\u202f134) and the associated Government Decision reference that are explicitly present in the context, and it directly answers the question."
+    },
+    {
+      "id": "q7_2026_promotion_order",
+      "category": "recent_2026",
+      "query": "What promotion order was issued under GR RAPOSSE-1126/P.No.22/POL-1A in September 2026?",
+      "expected_doc_ids": [
+        "202609301708473629"
+      ],
+      "retrieved_doc_ids": [
+        "202609301708473629",
+        "202609041442527229",
+        "202606301906287329"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieval_ms": 1021.8,
+      "generation_ms": 9924.1,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "judge_reason": "The answer accurately reflects all facts, dates, and details from the provided context and directly addresses the question."
+    },
+    {
+      "id": "q8_adg_special_ops",
+      "category": "cadre_posting",
+      "query": "What temporary post was assigned to the Additional Director General of Police (Special Operations) in January 2018?",
+      "expected_doc_ids": [
+        "201801021141347329"
+      ],
+      "retrieved_doc_ids": [
+        "201809281125404929",
+        "201803201253373429",
+        "201801241722102129",
+        "201801021141347329",
+        "201810231636354629"
+      ],
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 0.25,
+      "retrieval_ms": 971.8,
+      "generation_ms": 12101.7,
+      "faithfulness": 0.95,
+      "answer_relevancy": 1.0,
+      "judge_reason": "The answer correctly states that the temporary post was Staff Officer (Special Action) in January\u202f2018, which is supported by the context. The citation reference is extraneous but does not introduce a factual error."
+    }
+  ]
+}

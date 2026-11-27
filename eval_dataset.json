@@ -1,0 +1,50 @@
+﻿[
+  {
+    "id": "q1_exact_gr_code",
+    "category": "exact_gr_code",
+    "query": "What orders were issued under GR EST-1215/PR No.121/RAUSHU-1 regarding State Excise promotions?",
+    "expected_doc_ids": ["201805301826367429"]
+  },
+  {
+    "id": "q2_table_stitching",
+    "category": "table_lookup",
+    "query": "What postings were given to Second Inspectors promoted to Inspector in the State Excise Department in May 2018?",
+    "expected_doc_ids": ["201805301826367429", "201805301401263329", "201805301818263429"]
+  },
+  {
+    "id": "q3_police_transfer_rules",
+    "category": "policy_rules",
+    "query": "What rules or orders govern periodical transfers, postings, or deputations of Police officers?",
+    "expected_doc_ids": ["201808061732572729", "201804021405029329", "201808031534050129"]
+  },
+  {
+    "id": "q4_financial_sanction",
+    "category": "financial_approval",
+    "query": "What administrative approval and estimated cost were granted for constructing 27 police service residences at Mukutban in Yavatmal?",
+    "expected_doc_ids": ["201807101524167029"]
+  },
+  {
+    "id": "q5_building_repair",
+    "category": "financial_approval",
+    "query": "What administrative sanction was granted under GR POPRAMA-0117/P.No.80/POL-7 for police building repairs?",
+    "expected_doc_ids": ["201801311245289629"]
+  },
+  {
+    "id": "q6_jail_construction",
+    "category": "financial_approval",
+    "query": "Under what rules was administrative approval granted in GR JLM-0118/Pr No.5/Jail-2 for large-scale construction?",
+    "expected_doc_ids": ["201801171229117529"]
+  },
+  {
+    "id": "q7_2026_promotion_order",
+    "category": "recent_2026",
+    "query": "What promotion order was issued under GR RAPOSSE-1126/P.No.22/POL-1A in September 2026?",
+    "expected_doc_ids": ["202609301708473629"]
+  },
+  {
+    "id": "q8_adg_special_ops",
+    "category": "cadre_posting",
+    "query": "What temporary post was assigned to the Additional Director General of Police (Special Operations) in January 2018?",
+    "expected_doc_ids": ["201801021141347329"]
+  }
+]
