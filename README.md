@@ -1,3 +1,4 @@
+
 # GR-Assist: Adaptive Hybrid RAG for Maharashtra Government Resolutions
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -6,11 +7,14 @@
 [![ChromaDB](https://img.shields.io/badge/Vector%20Store-ChromaDB-FF6F00)](https://www.trychroma.com/)
 [![RAGAS Evaluated](https://img.shields.io/badge/RAGAS%20Faithfulness-0.908-2EA44F)](https://docs.ragas.io/)
 
-**GR-Assist** is a citation-grounded Retrieval-Augmented Generation (RAG) research assistant built over **5,731 Maharashtra Home Department Government Resolutions (GRs)** (**43,819 indexed chunks**).
+<p align="center">
+  <img src="assets/images/GR-Assist Image.png" alt="GR-Assist Image" width="100%">
+</p>
+GR-Assist is a citation-grounded Retrieval-Augmented Generation (RAG) research assistant built over **5,731 Maharashtra Home Department Government Resolutions (GRs) (43,819 indexed chunks).
 
 Designed to handle dense administrative jargon, domain abbreviations (e.g., *SR PI*, *ACP*, *DySP*, *Raushu*), and exact GR identifiers, the system combines **Hybrid Retrieval (BM25 + Dense Vector Search)**, **Reciprocal Rank Fusion (RRF)**, **Cross-Encoder Reranking**, a **LangGraph conditional Multi-Query fallback**, and **RAGAS evaluation**—served through an interactive FastAPI web interface with optional live news enrichment via **Tavily**.
 
----
+
 
 ## System Architecture (LangGraph Workflow)
 
